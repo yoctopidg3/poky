@@ -133,8 +133,8 @@ do_populate_sysroot[depends] += "${POPULATESYSROOTDEPS}"
 SSTATETASKS += "do_populate_sysroot"
 do_populate_sysroot[cleandirs] = "${SYSROOT_DESTDIR}"
 do_populate_sysroot[sstate-inputdirs] = "${SYSROOT_DESTDIR}"
-do_populate_sysroot[sstate-outputdirs] = "${COMPONENTS_DIR}/${PACKAGE_ARCH}/${PN}"
-do_populate_sysroot[sstate-fixmedir] = "${COMPONENTS_DIR}/${PACKAGE_ARCH}/${PN}"
+do_populate_sysroot[sstate-outputdirs] = "${COMPONENTS_DIR}/${PACKAGE_ARCH}/${DISTRO}/${MACHINE}/${PN}"
+do_populate_sysroot[sstate-fixmedir] = "${COMPONENTS_DIR}/${PACKAGE_ARCH}/${DISTRO}/${MACHINE}/${PN}"
 
 python do_populate_sysroot_setscene () {
     sstate_setscene(d)
@@ -235,7 +235,7 @@ def staging_populate_sysroot_dir(targetsysroot, nativesysroot, native, d):
                     if l.endswith("/fixmepath.cmd"):
                         continue
                     dest = l.replace(stagingdir, "")
-                    dest = targetdir + "/" + "/".join(dest.split("/")[3:])
+                    dest = targetdir + "/" + "/".join(dest.split("/")[5:])
                     if l.endswith("/"):
                         staging_copydir(l, targetdir, dest, seendirs)
                         continue
@@ -571,7 +571,7 @@ python extend_recipe_sysroot() {
                     if l.endswith("/fixmepath.cmd"):
                         continue
                     dest = l.replace(stagingdir, "")
-                    dest = "/" + "/".join(dest.split("/")[3:])
+                    dest = "/" + "/".join(dest.split("/")[5:])
                     newmanifest[l] = targetdir + dest
 
                     # Check if files have already been installed by another
