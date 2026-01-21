@@ -63,7 +63,7 @@ FILES:${MLPREFIX}glibc-gconv = "${libdir}/gconv/*"
 FILES:localedef = "${bindir}/localedef"
 FILES:${LOCALEBASEPN}-locale-alias = "${datadir}/locale/locale.alias"
 
-LOCALETREESRC = "${COMPONENTS_DIR}/${PACKAGE_ARCH}/glibc-stash-locale"
+LOCALETREESRC = "${COMPONENTS_DIR}/${PACKAGE_ARCH}/${DISTRO}/${MACHINE}/glibc-stash-locale"
 
 copy_locale_files() {
 	local dir=$1 mode=$2

@@ -4,7 +4,7 @@ SUMMARY = "utility scripts provided by glibc"
 DESCRIPTION = "utility scripts provided by glibc"
 RDEPENDS:${PN} = "bash glibc-mtrace"
 
-SRC = "${COMPONENTS_DIR}/${PACKAGE_ARCH}/glibc-stash-locale/scripts"
+SRC = "${COMPONENTS_DIR}/${PACKAGE_ARCH}/${DISTRO}/${MACHINE}/glibc-stash-locale/scripts"
 
 bashscripts = "sotruss xtrace"
 
